@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scratch Masterclass | សៀវភៅមេរៀនទំនើប</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4d97ff 0%, #0056b3 100%);
+            --secondary-gradient: linear-gradient(135deg, #ffab19 0%, #f39c12 100%);
+            --accent-gradient: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            --bg-body: #f4f7fe;
+            --glass: rgba(255, 255, 255, 0.9);
+            --text-main: #2d3436;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Design */
+        aside {
+            width: 320px;
+            background: white;
+            padding: 30px;
+            height: 100vh;
+            position: fixed;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .logo img { width: 50px; }
+        .logo h2 { font-size: 1.4rem; color: #4d97ff; font-weight: 700; }
+
+        .nav-menu { list-style: none; }
+        .nav-menu li { margin-bottom: 12px; }
+        .nav-menu a {
+            text-decoration: none;
+            color: #636e72;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-menu a i { font-size: 1.2rem; }
+        .nav-menu a:hover, .nav-menu a.active {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 8px 20px rgba(77, 151, 255, 0.3);
+        }
+
+        /* Main Content */
+        main {
+            margin-left: 320px;
+            padding: 50px;
+            width: 100%;
+        }
+
+        .content-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .content-header h1 {
+            font-size: 2.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* Lesson Card Container */
+        .section-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+            border: 1px solid white;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+        .bg-blue { background: var(--primary-gradient); }
+        .bg-orange { background: var(--secondary-gradient); }
+        .bg-green { background: var(--accent-gradient); }
+
+        h2 { font-size: 1.8rem; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
+        h2 i { color: #4d97ff; }
+
+        p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px; color: #4b4b4b; }
+
+        /* Media Placeholder */
+        .media-box {
+            background: #eef2f7;
+            border-radius: 20px;
+            width: 100%;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            border: 2px dashed #cbd5e0;
+            overflow: hidden;
+            position: relative;
+        }
+        .media-box img { width: 100%; height: 100%; object-fit: cover; }
+        .media-box .play-btn {
+            position: absolute;
+            font-size: 4rem;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+        }
+
+        /* Feature Boxes */
+        .grid-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .box-item {
+            padding: 25px;
+            border-radius: 20px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        .box-item:hover { transform: translateY(-5px); }
+
+        .tip-box { background: #fff9db; border-left: 8px solid #f1c40f; }
+        .exercise-box { background: #e3f2fd; border-left: 8px solid #2196f3; }
+        .challenge-box { background: #f3e5f5; border-left: 8px solid #9c27b0; }
+
+        .box-item h4 { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 1.2rem; }
+
+        /* Buttons */
+        .btn-action {
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            background: var(--primary-gradient);
+            color: white;
+            font-family: 'Kantumruy Pro';
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-action:hover { opacity: 0.9; transform: scale(1.05); }
+
+        /* Code display */
+        .code-pill {
+            background: #2d3436;
+            color: #00ecff;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside>
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Scratch_logo.svg" alt="Scratch Logo">
+            <h2>Scratch Academy</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#intro" class="active"><i class="fa-solid fa-rocket"></i> ការចាប់ផ្ដើមដំបូង</a></li>
+            <li><a href="#motion"><i class="fa-solid fa-person-walking"></i> ចលនា និងរូបរាង</a></li>
+            <li><a href="#logic"><i class="fa-solid fa-gears"></i> តក្កវិជ្ជា និងការបញ្ជា</a></li>
+            <li><a href="#data"><i class="fa-solid fa-database"></i> ទិន្នន័យ និងអថេរ</a></li>
+            <li><a href="#advanced"><i class="fa-solid fa-brain"></i> បច្ចេកទេសកម្រិតខ្ពស់</a></li>
+            <li><a href="#projects"><i class="fa-solid fa-gamepad"></i> ការបង្កើតហ្គេមធំៗ</a></li>
+            <li><a href="#sharing"><i class="fa-solid fa-share-nodes"></i> ការចែករំលែក</a></li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        
+        <header class="content-header">
+            <h1>ក្លាយជាអ្នកបង្កើតហ្គេមជាមួយ Scratch</h1>
+            <p>រៀនសរសេរកូដតាមបែបច្នៃប្រឌិត និងសប្បាយរីករាយ</p>
+        </header>
+
+        <!-- SECTION 1 -->
+        <section id="intro" class="section-card">
+            <span class="badge bg-blue">កម្រិត៖ ដំបូង</span>
+            <h2><i class="fa-solid fa-star"></i> ភាគទី ១៖ ការស្វែងយល់ពីពិភព Scratch</h2>
+            <p>Scratch មិនមែនគ្រាន់តែជាកម្មវិធីសម្រាប់រៀនកូដទេ វាគឺជាឧបករណ៍សម្រាប់បញ្ចេញមតិ និងការច្នៃប្រឌិត។ នៅទីនេះ អ្នកអាចបង្កើតបានគ្រប់យ៉ាងពីគំនូរជីវចល រហូតដល់ហ្គេមដ៏ស្មុគស្មាញ។</p>
+            
+            <div class="media-box">
+                <i class="fa-regular fa-circle-play play-btn"></i>
+                <p>ទស្សនាវីដេអូ៖ ស្គាល់ពីផ្ទាំង Interface ក្នុងរយៈពេល ៥នាទី</p>
+                <!-- អ្នកអាចដាក់រូបភាព Screenshot ពិតប្រាកដត្រង់នេះ -->
+            </div>
+
+            <div class="grid-boxes">
+                <div class="box-item tip-box">
+                    <h4><i class="fa-solid fa-lightbulb"></i> គន្លឹះដំបូង</h4>
+                    <p>កុំបារម្ភពីការខុស! ក្នុង Scratch អ្នកអាចអូសប្លុកកូដចេញចូលតាមចិត្ត។ ការរៀនពីកំហុសគឺជាវិធីល្អបំផុត!</p>
+                </div>
+                <div class="box-item exercise-box">
+                    <h4><i class="fa-solid fa-pen-clip"></i> លំហាត់អនុវត្ត</h4>
+                    <p>១. បង្កើតតួអង្គ ២ ខុសគ្នា<br>២. ផ្លាស់ប្តូរឈ្មោះតួអង្គជាភាសាខ្មែរ<br>៣. សាកល្បងប្តូរពណ៌ Background</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="motion" class="section-card">
+            <span class="badge bg-orange">កម្រិត៖ មូលដ្ឋាន</span>
+            <h2><i class="fa-solid fa-person-walking"></i> ភាគទី ២៖ ធ្វើឱ្យតួអង្គមានចលនា</h2>
+            <p>តើអ្នកចង់ឱ្យតួអង្គរបស់អ្នកដើរ រត់ ឬហោះដែរឬទេ? យើងនឹងប្រើប្លុកពណ៌ខៀវ <span class="code-pill">Motion</span> ដើម្បីគ្រប់គ្រងអ្វីៗគ្រប់យ៉ាង។</p>
+
+            <div class="media-box">
+                <!-- រូបភាពបង្ហាញពីប្រព័ន្ធអ័ក្ស X Y -->
+                <p>[រូបភាព៖ ប្រព័ន្ធអ័ក្ស X និង Y ក្នុង Scratch]</p>
+            </div>
+
+            <div class="grid-boxes">
+                <div class="box-item exercise-box">
+                    <h4><i class="fa-solid fa-gamepad"></i> បេសកកម្ម៖ តួអង្គរាំ</h4>
+                    <p>ចូរបង្កើតកូដឱ្យតួអង្គដើរ ១០ជំហាន រួចបង្វិលខ្លួន និងប្តូរសម្លៀកបំពាក់ (Costume) ឱ្យបាន ៥ដងជាប់គ្នា។</p>
+                </div>
+                <div class="box-item challenge-box">
+                    <h4><i class="fa-solid fa-trophy"></i> ការប្រកួតកម្រិតមធ្យម</h4>
+                    <p>តើអ្នកអាចធ្វើឱ្យតួអង្គដើរបុកជញ្ជាំងឆាក រួចត្រឡប់មកវិញដោយមិនផ្ងារជើងបានទេ? (តម្រុយ៖ ប្រើប្លុក <span class="code-pill">set rotation style</span>)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LOGIC -->
+        <section id="logic" class="section-card">
+            <span class="badge bg-green">កម្រិត៖ ល្អបង្គួរ</span>
+            <h2><i class="fa-solid fa-brain"></i> ភាគទី ៣៖ ការគិតបែបតក្កវិជ្ជា (Logic)</h2>
+            <p>នេះគឺជាបេះដូងនៃកម្មវិធី! យើងនឹងរៀនពីរបៀបឱ្យតួអង្គ "សម្រេចចិត្ត" ធ្វើអ្វីមួយដោយប្រើលក្ខខណ្ឌ <span class="code-pill">If...Then</span>។</p>
+
+            <div class="grid-boxes">
+                <div class="box-item tip-box" style="grid-column: span 2;">
+                    <h4><i class="fa-solid fa-code-compare"></i> តើប្លុក Forever និង Repeat ខុសគ្នាដូចម្តេច?</h4>
+                    <p><b>Repeat:</b> ធ្វើការងារចំនួនដងដែលយើងកំណត់ (ឧទាហរណ៍ ១០ដង)។<br>
+                       <b>Forever:</b> ធ្វើការងារនោះរហូតទាល់តែយើងចុចប៊ូតុងក្រហមដើម្បីបញ្ឈប់។</p>
+                </div>
+            </div>
+
+            <div class="exercise-box box-item" style="margin-top: 20px;">
+                <h4><i class="fa-solid fa-keyboard"></i> លំហាត់៖ បង្កើតការបញ្ជា (Controller)</h4>
+                <p>ចូរសរសេរកូដបញ្ជាតួអង្គដោយប្រើក្តារចុច (Arrows Key)៖</p>
+                <ul>
+                    <li>ព្រួញឡើងលើ៖ <span class="code-pill">change y by 10</span></li>
+                    <li>ព្រួញចុះក្រោម៖ <span class="code-pill">change y by -10</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DATA -->
+        <section id="data" class="section-card">
+            <span class="badge bg-blue">កម្រិត៖ មធ្យម</span>
+            <h2><i class="fa-solid fa-list-ol"></i> ភាគទី ៤៖ ការប្រើប្រាស់អថេរ (Variables)</h2>
+            <p>គ្រប់ហ្គេមទាំងអស់តែងតែមាន "ពិន្ទុ"។ យើងប្រើ <span class="code-pill">Variable</span> ដើម្បីរក្សាទុកតម្លៃលេខទាំងនោះ។</p>
+            
+            <div class="media-box" style="height: 250px;">
+                <p>[រូបភាព៖ របៀបបង្កើត Variable ឈ្មោះ "Score"]</p>
+            </div>
+
+            <div class="grid-boxes">
+                <div class="box-item challenge-box" style="grid-column: span 2;">
+                    <h4><i class="fa-solid fa-medal"></i> គម្រោងតូច៖ ហ្គេមចុចឱ្យលឿន (Clicker Game)</h4>
+                    <p>បង្កើតតួអង្គប៉េងប៉ោងមួយដែលលោតចុះឡើង។ រាល់ពេលដែលអ្នកចុចលើវា អ្នកនឹងទទួលបាន ១ពិន្ទុ។ បើបាន ១០ពិន្ទុ ឱ្យបង្ហាញពាក្យថា "អ្នកឈ្នះហើយ!"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ADVANCED -->
+        <section id="advanced" class="section-card">
+            <span class="badge bg-orange">កម្រិត៖ ខ្ពស់</span>
+            <h2><i class="fa-solid fa-wand-magic-sparkles"></i> ភាគទី ៥៖ បច្ចេកទេស Cloning & Broadcasting</h2>
+            <p>ចង់បង្កើតឱ្យមានតួអង្គច្រើនដូចជា "គ្រាប់កាំភ្លើង" ឬ "ទឹកភ្លៀង" មែនទេ? <span class="code-pill">Cloning</span> គឺជាចម្លើយ!</p>
+
+            <div class="tip-box box-item">
+                <h4><i class="fa-solid fa-tower-broadcast"></i> Broadcasting គឺជាអ្វី?</h4>
+                <p>វាដូចជាការផ្ញើសារក្នុងគ្រុប Chat អញ្ចឹង! នៅពេលតួអង្គមួយ "ផ្ញើសារ" តួអង្គផ្សេងទៀតដែល "ទទួលបានសារ" នឹងចាប់ផ្តើមធ្វើការងាររបស់ពួកគេ។</p>
+            </div>
+        </section>
+
+        <!-- SECTION 6: PROJECTS -->
+        <section id="projects" class="section-card">
+            <span class="badge bg-green">កម្រិត៖ អាជីព</span>
+            <h2><i class="fa-solid fa-rocket"></i> ភាគទី ៦៖ ការបង្កើតគម្រោងធំ (Master Project)</h2>
+            <p>ដល់ពេលបញ្ចេញសមត្ថភាពហើយ! យើងនឹងបង្កើតហ្គេម <b>"ត្រីឆ្លាមប្រមាញ់"</b>។</p>
+            
+            <div class="exercise-box box-item">
+                <h4><i class="fa-solid fa-list-check"></i> ជំហាននៃការបង្កើត៖</h4>
+                <ol style="margin-left: 20px;">
+                    <li>រចនាផ្ទៃមេឃ និងសមុទ្រ</li>
+                    <li>បង្កើតតួអង្គឆ្លាមបញ្ជាដោយ Mouse</li>
+                    <li>បង្កើតតួអង្គត្រីតូចៗដោយប្រើ <span class="code-pill">Create Clone</span></li>
+                    <li>ប្រើ Variable ដើម្បីគិតពិន្ទុ និងពេលវេលា (Timer)</li>
+                </ol>
+            </div>
+            
+            <center style="margin-top: 30px;">
+                <button class="btn-action">ទាញយកឯកសារគម្រោង <i class="fa-solid fa-download"></i></button>
+            </center>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sharing" class="section-card">
+            <span class="badge bg-blue">សេចក្តីបញ្ចប់</span>
+            <h2><i class="fa-solid fa-earth-americas"></i> ភាគទី ៧៖ ចែករំលែកស្នាដៃរបស់អ្នក</h2>
+            <p>កុំទុកហ្គេមរបស់អ្នកឱ្យនៅម្នាក់ឯង! បង្ហោះវាទៅកាន់សហគមន៍ Scratch ដើម្បីឱ្យពិភពលោកបានឃើញ។</p>
+            
+            <div class="box-item tip-box">
+                <h4><i class="fa-solid fa-bug"></i> គន្លឹះដោះស្រាយបញ្ហាកូដ (Debugging)</h4>
+                <p>បើកូដមិនដើរ៖ ១. ពិនិត្យមើលពណ៌ប្លុក ២. អានកូដម្តងមួយជួរពីលើចុះក្រោម ៣. សាកល្បងប្រើប្លុក <span class="code-pill">Say</span> ដើម្បីឆែកមើលតម្លៃ Variable។</p>
+            </div>
+        </section>
+
+        <footer style="text-align: center; color: #b2bec3; padding-bottom: 50px;">
+            <p>&copy; ២០២៤ - រៀបចំដោយ៖ [ឈ្មោះរបស់អ្នក] | រៀនដើម្បីបង្កើតអ្វីៗដែលអស្ចារ្យ!</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // បន្ថែម Logic បន្តិចបន្តួចដើម្បីឱ្យ Sidebar Active តាម Section
+        const links = document.querySelectorAll('.nav-menu a');
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                links.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
